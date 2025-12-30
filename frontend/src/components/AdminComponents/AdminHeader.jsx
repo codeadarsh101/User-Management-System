@@ -1,6 +1,5 @@
-import { Navbar, Nav, Container, NavDropdown, Badge } from 'react-bootstrap';
+import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
 import { FaSignInAlt, FaSignOutAlt } from 'react-icons/fa';
-import { LinkContainer } from 'react-router-bootstrap';
 
 import { useSelector, useDispatch } from 'react-redux';
 
@@ -39,9 +38,12 @@ const AdminHeader = () => {
     <header>
       <Navbar bg="dark" variant="dark" expand="lg" collapseOnSelect>
         <Container>
-          <LinkContainer to="/admin">
-            <Navbar.Brand>Compass Admin</Navbar.Brand>
-          </LinkContainer>
+          <Navbar.Brand 
+            onClick={() => navigate('/')} 
+            style={{ cursor: 'pointer' }}
+          >
+             Admin
+          </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
 
@@ -53,11 +55,13 @@ const AdminHeader = () => {
 
                   <NavDropdown title={adminInfo.name} id="userName">
 
-                    <LinkContainer to='/admin/profile'>
-                      <NavDropdown.Item> Profile </NavDropdown.Item>
-                    </LinkContainer>
+                    <NavDropdown.Item onClick={() => navigate('/admin/profile')}>
+                      Profile
+                    </NavDropdown.Item>
 
-                    <NavDropdown.Item onClick={ logOutHandler } > Logout </NavDropdown.Item>
+                    <NavDropdown.Item onClick={ logOutHandler }>
+                      Logout
+                    </NavDropdown.Item>
 
                   </NavDropdown>
 
@@ -65,17 +69,13 @@ const AdminHeader = () => {
                 
               ) : (
                 <>
-                  <LinkContainer to="/admin/login">
-                    <Nav.Link>
-                      <FaSignInAlt /> Sign In
-                    </Nav.Link>
-                  </LinkContainer>
+                  <Nav.Link onClick={() => navigate('/admin/login')}>
+                    
+                  </Nav.Link>
 
-                  <LinkContainer to="/admin/register">
-                    <Nav.Link>
-                      <FaSignOutAlt /> Sign Up
-                    </Nav.Link>
-                  </LinkContainer>
+                  <Nav.Link onClick={() => navigate('/admin/register')}>
+                     
+                  </Nav.Link>
                 </>
               ) }
 

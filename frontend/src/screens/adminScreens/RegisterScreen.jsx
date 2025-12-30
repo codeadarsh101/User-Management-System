@@ -122,7 +122,7 @@ const AdminRegisterScreen = () => {
                 <Form.Label>Admin Registration Code</Form.Label>
                 <Form.Control
                     type="password"
-                    placeholder="Enter admin registration code"
+                    placeholder="Enter admin registration code()"
                     value={adminRegistrationKey}
                     onChange={(e) => setAdminRegistrationKey(e.target.value)}
                 ></Form.Control>
